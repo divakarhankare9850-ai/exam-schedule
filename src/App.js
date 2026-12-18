@@ -463,7 +463,6 @@ function Icon({ name, size = 16, className = '' }) {
     strokeLinecap: 'round',
     strokeLinejoin: 'round',
     className,
-    style: { flexShrink: 0 },
     'aria-hidden': true,
   };
 
@@ -634,7 +633,7 @@ function AcademicEmblem({ size = 34 }) {
 }
 
 // ============================================================================
-// 3. MAIN APPLICATION COMPONENT (FULLY RESPONSIVE + INTERNAL CSS)
+// 3. MAIN APPLICATION COMPONENT (WITH EMBEDDED INTERNAL CSS)
 // ============================================================================
 
 export default function App() {
@@ -801,10 +800,12 @@ export default function App() {
 
       const pageWidth = doc.internal.pageSize.getWidth();
 
-      doc.setFillColor(15, 81, 50);
+      // Deep Forest Emerald Header Banner
+      doc.setFillColor(15, 81, 50); // #0F5132
       doc.rect(0, 0, pageWidth, 27, 'F');
 
-      doc.setFillColor(16, 185, 129);
+      // Vibrant Emerald Accent Strip
+      doc.setFillColor(16, 185, 129); // #10B981
       doc.rect(0, 27, pageWidth, 1.5, 'F');
 
       doc.setTextColor(255, 255, 255);
@@ -821,6 +822,7 @@ export default function App() {
         21
       );
 
+      // Metadata Box
       doc.setFillColor(244, 246, 245);
       doc.setDrawColor(226, 232, 240);
       doc.roundedRect(
@@ -948,7 +950,7 @@ export default function App() {
   return (
     <div className="app-shell">
       {/* ====================================================================
-          INTERNAL CSS (FULLY RESPONSIVE — EMERALD & SLATE THEME)
+          INTERNAL CSS (EMERALD & SLATE THEME — ZERO EXTERNAL DEPENDENCIES)
          ==================================================================== */}
       <style>{`
         :root {
@@ -962,58 +964,36 @@ export default function App() {
           --text-muted: #64748B;
           --border: #E2E8F0;
           --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-          --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+          --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
         }
 
-        *, *::before, *::after {
+- {
           box-sizing: border-box;
           margin: 0;
           padding: 0;
         }
 
-        html, body {
-          width: 100%;
-          overflow-x: hidden;
+        body {
           background-color: var(--bg);
           color: var(--text-main);
           font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
           line-height: 1.45;
           -webkit-font-smoothing: antialiased;
-          -webkit-text-size-adjust: 100%;
-        }
-
-        button {
-          font-family: inherit;
         }
 
         .app-shell {
           min-height: 100vh;
-          min-height: 100dvh;
           display: flex;
           flex-direction: column;
-          width: 100%;
-          overflow-x: hidden;
           background-color: var(--bg);
           color: var(--text-main);
         }
 
         .container {
           width: 100%;
-          max-width: 1080px;
+          max-width: 1024px;
           margin: 0 auto;
-          padding: 0 14px;
-        }
-
-        @media (min-width: 640px) {
-          .container {
-            padding: 0 20px;
-          }
-        }
-
-        @media (min-width: 1024px) {
-          .container {
-            padding: 0 24px;
-          }
+          padding: 0 16px;
         }
 
         /* Header */
@@ -1029,34 +1009,30 @@ export default function App() {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 10px;
+          gap: 12px;
           padding: 10px 0;
         }
 
         .brand-btn {
           display: flex;
           align-items: center;
-          gap: 8px;
+          gap: 10px;
           background: transparent;
           border: none;
           cursor: pointer;
           text-align: left;
           padding: 0;
-          min-width: 0;
         }
 
         .brand-title {
-          font-size: clamp(14px, 3.5vw, 15.5px);
+          font-size: 15px;
           font-weight: 700;
           color: var(--text-main);
           letter-spacing: -0.01em;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
         }
 
         .session-pill {
-          display: none;
+          display: inline-flex;
           align-items: center;
           gap: 6px;
           padding: 2px 8px;
@@ -1066,13 +1042,6 @@ export default function App() {
           background: #ECFDF5;
           color: var(--primary);
           border: 1px solid #A7F3D0;
-          flex-shrink: 0;
-        }
-
-        @media (min-width: 420px) {
-          .session-pill {
-            display: inline-flex;
-          }
         }
 
         .dot {
@@ -1080,7 +1049,6 @@ export default function App() {
           height: 6px;
           border-radius: 50%;
           display: inline-block;
-          flex-shrink: 0;
         }
 
         .dot-emerald { background: var(--vibrant); }
@@ -1090,7 +1058,7 @@ export default function App() {
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          padding: 6px 11px;
+          padding: 6px 10px;
           border-radius: 8px;
           font-size: 12px;
           font-weight: 600;
@@ -1098,7 +1066,6 @@ export default function App() {
           background: var(--bg);
           border: 1px solid var(--border);
           cursor: pointer;
-          flex-shrink: 0;
           transition: all 0.15s ease;
         }
 
@@ -1111,13 +1078,7 @@ export default function App() {
         /* Main */
         .main-content {
           flex: 1;
-          padding: 16px 0 28px;
-        }
-
-        @media (min-width: 640px) {
-          .main-content {
-            padding: 20px 0 32px;
-          }
+          padding: 18px 0 28px;
         }
 
         /* Compact Hero */
@@ -1130,12 +1091,11 @@ export default function App() {
           border-bottom: 1px solid var(--border);
         }
 
-        @media (min-width: 768px) {
+        @media (min-width: 640px) {
           .hero-bar {
             flex-direction: row;
             align-items: flex-end;
             justify-content: space-between;
-            gap: 16px;
           }
         }
 
@@ -1156,21 +1116,26 @@ export default function App() {
         }
 
         .hero-title {
-          font-size: clamp(19px, 4.5vw, 24px);
+          font-size: 20px;
           font-weight: 800;
           color: var(--text-main);
           letter-spacing: -0.02em;
           line-height: 1.2;
-          word-wrap: break-word;
+        }
+
+        @media (min-width: 640px) {
+          .hero-title {
+            font-size: 24px;
+          }
         }
 
         .hero-subtitle {
           font-size: 13px;
           color: var(--text-muted);
-          max-width: 360px;
+          max-width: 340px;
         }
 
-        @media (min-width: 768px) {
+        @media (min-width: 640px) {
           .hero-subtitle {
             text-align: right;
           }
@@ -1190,14 +1155,13 @@ export default function App() {
         .year-grid {
           display: grid;
           grid-template-columns: 1fr;
-          gap: 10px;
+          gap: 12px;
           margin-bottom: 16px;
         }
 
         @media (min-width: 640px) {
           .year-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(2, 1fr);
           }
         }
 
@@ -1205,11 +1169,10 @@ export default function App() {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 10px;
+          gap: 12px;
           width: 100%;
-          min-width: 0;
           text-align: left;
-          padding: 12px 14px;
+          padding: 13px 15px;
           border-radius: 12px;
           background: var(--surface);
           border: 2px solid var(--border);
@@ -1231,14 +1194,13 @@ export default function App() {
         .year-card-left {
           display: flex;
           align-items: center;
-          gap: 11px;
+          gap: 12px;
           min-width: 0;
-          flex: 1;
         }
 
         .year-icon-box {
-          width: 36px;
-          height: 36px;
+          width: 38px;
+          height: 38px;
           border-radius: 10px;
           background: #ECFDF5;
           color: var(--primary);
@@ -1255,19 +1217,14 @@ export default function App() {
           color: #FFFFFF;
         }
 
-        .year-text-wrap {
-          min-width: 0;
-        }
-
         .year-title-row {
           display: flex;
-          flex-wrap: wrap;
           align-items: center;
-          gap: 6px;
+          gap: 8px;
         }
 
         .year-title {
-          font-size: 14.5px;
+          font-size: 15px;
           font-weight: 700;
           color: var(--text-main);
         }
@@ -1317,22 +1274,16 @@ export default function App() {
           background: var(--surface);
           border: 1px solid var(--border);
           border-radius: 12px;
-          padding: 14px;
+          padding: 16px 18px;
           box-shadow: var(--shadow-xs);
-        }
-
-        @media (min-width: 640px) {
-          .spec-panel {
-            padding: 16px 18px;
-          }
         }
 
         .spec-header {
           display: flex;
           flex-wrap: wrap;
-          align-items: flex-start;
+          align-items: center;
           justify-content: space-between;
-          gap: 10px;
+          gap: 8px;
           padding-bottom: 12px;
           border-bottom: 1px solid #F1F5F9;
         }
@@ -1346,7 +1297,7 @@ export default function App() {
         .spec-sub {
           font-size: 12px;
           color: var(--text-muted);
-          margin-top: 2px;
+          margin-top: 1px;
         }
 
         .counter-pill {
@@ -1358,7 +1309,6 @@ export default function App() {
           font-size: 12px;
           font-weight: 700;
           border: 1px solid;
-          white-space: nowrap;
         }
 
         .counter-pill.pending {
@@ -1378,7 +1328,7 @@ export default function App() {
           display: flex;
           align-items: center;
           gap: 8px;
-          padding: 9px 12px;
+          padding: 8px 12px;
           border-radius: 8px;
           background: #FFFBEB;
           border: 1px solid #FDE68A;
@@ -1387,24 +1337,23 @@ export default function App() {
           font-weight: 500;
         }
 
-        /* Compact Responsive Specialisation Grid */
+        /* Compact 3-Column Specialisation Grid */
         .spec-grid {
-          margin-top: 12px;
+          margin-top: 14px;
           display: grid;
           grid-template-columns: 1fr;
-          gap: 9px;
+          gap: 10px;
         }
 
-        @media (min-width: 580px) {
+        @media (min-width: 640px) {
           .spec-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
+            grid-template-columns: repeat(2, 1fr);
           }
         }
 
         @media (min-width: 900px) {
           .spec-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(3, 1fr);
           }
         }
 
@@ -1414,7 +1363,6 @@ export default function App() {
           justify-content: space-between;
           gap: 10px;
           width: 100%;
-          min-width: 0;
           text-align: left;
           padding: 11px 12px;
           border-radius: 10px;
@@ -1446,7 +1394,6 @@ export default function App() {
           align-items: center;
           gap: 8px;
           min-width: 0;
-          flex: 1;
         }
 
         .spec-code-badge {
@@ -1487,16 +1434,11 @@ export default function App() {
           color: var(--primary);
         }
 
-        .spec-text-wrap {
-          min-width: 0;
-        }
-
         .spec-name {
           font-size: 12.5px;
           font-weight: 700;
           color: var(--text-main);
           line-height: 1.25;
-          word-wrap: break-word;
         }
 
         .spec-meta {
@@ -1531,14 +1473,13 @@ export default function App() {
           display: flex;
           flex-direction: column;
           gap: 10px;
-          align-items: stretch;
+          align-items: center;
           justify-content: space-between;
         }
 
         @media (min-width: 640px) {
           .spec-footer {
             flex-direction: row;
-            align-items: center;
           }
         }
 
@@ -1559,7 +1500,7 @@ export default function App() {
           align-items: center;
           justify-content: center;
           gap: 8px;
-          padding: 11px 20px;
+          padding: 10px 20px;
           border-radius: 8px;
           font-size: 13px;
           font-weight: 700;
@@ -1574,7 +1515,6 @@ export default function App() {
         @media (min-width: 640px) {
           .btn-primary {
             width: auto;
-            white-space: nowrap;
           }
         }
 
@@ -1588,7 +1528,7 @@ export default function App() {
           cursor: not-allowed;
         }
 
-        /* Timetable View Toolbar */
+        /* Timetable View */
         .toolbar {
           display: flex;
           flex-direction: column;
@@ -1596,7 +1536,7 @@ export default function App() {
           margin-bottom: 14px;
         }
 
-        @media (min-width: 720px) {
+        @media (min-width: 640px) {
           .toolbar {
             flex-direction: row;
             align-items: center;
@@ -1614,7 +1554,7 @@ export default function App() {
           font-size: 13px;
           font-weight: 600;
           cursor: pointer;
-          padding: 2px 0;
+          padding: 0;
           align-self: flex-start;
         }
 
@@ -1632,9 +1572,8 @@ export default function App() {
         .btn-action {
           display: inline-flex;
           align-items: center;
-          justify-content: center;
           gap: 6px;
-          padding: 9px 12px;
+          padding: 8px 13px;
           border-radius: 8px;
           font-size: 12px;
           font-weight: 600;
@@ -1643,14 +1582,6 @@ export default function App() {
           background: var(--surface);
           color: var(--text-main);
           transition: all 0.15s ease;
-          flex: 1 1 auto;
-        }
-
-        @media (min-width: 640px) {
-          .btn-action {
-            flex: 0 0 auto;
-            padding: 8px 13px;
-          }
         }
 
         .btn-action:hover {
@@ -1681,7 +1612,7 @@ export default function App() {
         .tt-banner {
           background: var(--primary);
           color: #FFFFFF;
-          padding: 16px;
+          padding: 18px 22px;
           border-bottom: 4px solid var(--vibrant);
           display: flex;
           flex-direction: column;
@@ -1690,7 +1621,6 @@ export default function App() {
 
         @media (min-width: 640px) {
           .tt-banner {
-            padding: 18px 22px;
             flex-direction: row;
             align-items: center;
             justify-content: space-between;
@@ -1700,12 +1630,11 @@ export default function App() {
         .tt-banner-left {
           display: flex;
           align-items: center;
-          gap: 11px;
-          min-width: 0;
+          gap: 12px;
         }
 
         .tt-kicker {
-          font-size: 10px;
+          font-size: 10.5px;
           font-weight: 600;
           text-transform: uppercase;
           letter-spacing: 0.08em;
@@ -1713,12 +1642,11 @@ export default function App() {
         }
 
         .tt-title {
-          font-size: clamp(15.5px, 4vw, 18.5px);
+          font-size: 18px;
           font-weight: 800;
           color: #FFFFFF;
           letter-spacing: -0.01em;
           margin-top: 2px;
-          line-height: 1.25;
         }
 
         .tt-count-box {
@@ -1726,32 +1654,23 @@ export default function App() {
           border: 1px solid rgba(255, 255, 255, 0.2);
           border-radius: 8px;
           padding: 8px 14px;
-          display: flex;
-          align-items: baseline;
-          justify-content: space-between;
-          gap: 8px;
+          text-align: left;
           flex-shrink: 0;
         }
 
         @media (min-width: 640px) {
           .tt-count-box {
-            display: block;
             text-align: right;
           }
         }
 
         .tt-count-label {
+          display: block;
           font-size: 10px;
           font-weight: 600;
           text-transform: uppercase;
           letter-spacing: 0.05em;
           color: #A7F3D0;
-        }
-
-        @media (min-width: 640px) {
-          .tt-count-label {
-            display: block;
-          }
         }
 
         .tt-count-value {
@@ -1768,23 +1687,16 @@ export default function App() {
 
         .tt-meta {
           background: var(--bg);
-          padding: 12px 16px;
+          padding: 12px 22px;
           border-bottom: 1px solid var(--border);
-          font-size: 12.5px;
-        }
-
-        @media (min-width: 640px) {
-          .tt-meta {
-            padding: 12px 22px;
-            font-size: 13px;
-          }
+          font-size: 13px;
         }
 
         .tt-meta-row {
           display: flex;
           flex-wrap: wrap;
           align-items: center;
-          gap: 6px 16px;
+          gap: 8px 16px;
         }
 
         .tt-meta-item {
@@ -1810,12 +1722,12 @@ export default function App() {
           display: flex;
           flex-wrap: wrap;
           align-items: center;
-          gap: 6px;
+          gap: 8px;
           margin-top: 8px;
         }
 
         .concurrent-note {
-          margin: 12px 14px 0;
+          margin: 14px 22px 0;
           padding: 10px 12px;
           border-radius: 8px;
           background: #FFFBEB;
@@ -1827,12 +1739,6 @@ export default function App() {
           gap: 8px;
         }
 
-        @media (min-width: 640px) {
-          .concurrent-note {
-            margin: 14px 22px 0;
-          }
-        }
-
         /* Badges */
         .badge {
           display: inline-flex;
@@ -1842,7 +1748,6 @@ export default function App() {
           font-size: 11px;
           font-weight: 600;
           border: 1px solid transparent;
-          line-height: 1.3;
         }
 
         .badge-common { background: #F1F5F9; color: #334155; border-color: #E2E8F0; }
@@ -1868,9 +1773,7 @@ export default function App() {
         }
 
         .table-scroll {
-          width: 100%;
           overflow-x: auto;
-          -webkit-overflow-scrolling: touch;
           border: 1px solid var(--border);
           border-radius: 8px;
         }
@@ -1938,9 +1841,9 @@ export default function App() {
         }
 
         .time-flex {
-          display: inline-flex;
+          display: flex;
           align-items: center;
-          gap: 5px;
+          gap: 6px;
         }
 
         .cell-code {
@@ -1963,7 +1866,7 @@ export default function App() {
 
         /* Mobile Cards */
         .mobile-cards {
-          padding: 12px 14px;
+          padding: 14px;
           display: flex;
           flex-direction: column;
           gap: 10px;
@@ -1978,7 +1881,7 @@ export default function App() {
         .exam-mobile-card {
           border: 1px solid var(--border);
           border-radius: 10px;
-          padding: 12px;
+          padding: 12px 14px;
           background: #FFFFFF;
         }
 
@@ -1989,23 +1892,15 @@ export default function App() {
 
         .mc-top {
           display: flex;
-          flex-wrap: wrap;
           align-items: center;
           justify-content: space-between;
-          gap: 6px;
+          gap: 8px;
           padding-bottom: 8px;
           border-bottom: 1px solid #F1F5F9;
         }
 
-        .mc-date-group {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          gap: 5px;
-        }
-
         .mc-date {
-          font-size: 12.5px;
+          font-size: 12px;
           font-weight: 800;
           color: var(--text-main);
         }
@@ -2013,6 +1908,7 @@ export default function App() {
         .mc-day {
           font-size: 12px;
           color: var(--text-muted);
+          margin-left: 4px;
         }
 
         .mc-code {
@@ -2023,7 +1919,6 @@ export default function App() {
           border: 1px solid #A7F3D0;
           padding: 2px 7px;
           border-radius: 6px;
-          white-space: nowrap;
         }
 
         .mc-subject {
@@ -2031,7 +1926,6 @@ export default function App() {
           font-weight: 700;
           color: var(--text-main);
           margin: 8px 0;
-          line-height: 1.3;
         }
 
         .mc-bottom {
@@ -2044,16 +1938,9 @@ export default function App() {
           color: var(--text-muted);
         }
 
-        .mc-badges {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          gap: 5px;
-        }
-
         /* Card Footer */
         .tt-footer {
-          padding: 11px 16px;
+          padding: 11px 22px;
           background: var(--bg);
           border-top: 1px solid var(--border);
           display: flex;
@@ -2065,7 +1952,6 @@ export default function App() {
 
         @media (min-width: 640px) {
           .tt-footer {
-            padding: 11px 22px;
             flex-direction: row;
             align-items: center;
             justify-content: space-between;
@@ -2093,13 +1979,11 @@ export default function App() {
           padding: 12px 0;
           font-size: 12px;
           color: var(--text-muted);
-          text-align: center;
         }
 
         @media (min-width: 640px) {
           .footer-inner {
             flex-direction: row;
-            text-align: left;
           }
         }
 
@@ -2214,7 +2098,7 @@ export default function App() {
                       <div className="year-icon-box">
                         <Icon name="graduation" size={20} />
                       </div>
-                      <div className="year-text-wrap">
+                      <div>
                         <div className="year-title-row">
                           <span className="year-title">First Year MBA</span>
                           <span className="sem-tag">Sem I</span>
@@ -2238,7 +2122,7 @@ export default function App() {
                       <div className="year-icon-box">
                         <Icon name="award" size={20} />
                       </div>
-                      <div className="year-text-wrap">
+                      <div>
                         <div className="year-title-row">
                           <span className="year-title">Second Year MBA</span>
                           <span className="sem-tag sem-tag-dark">Sem III</span>
@@ -2261,7 +2145,7 @@ export default function App() {
                 </div>
               </section>
 
-              {/* Step 2: Compact Responsive Specialisation Grid (Second Year Only) */}
+              {/* Step 2: Compact 3-Column Specialisation Grid (Second Year Only) */}
               {selectedYear === 'SY' && (
                 <section className="spec-panel" aria-labelledby="spec-heading">
                   <div className="spec-header">
@@ -2322,7 +2206,7 @@ export default function App() {
                             <div className="spec-icon-wrap">
                               <Icon name={spec.icon} size={15} />
                             </div>
-                            <div className="spec-text-wrap">
+                            <div>
                               <div className="spec-name">{spec.name}</div>
                               <div className="spec-meta">
                                 {spec.abbr} • 3 Papers
@@ -2429,12 +2313,10 @@ export default function App() {
 
                   <div className="tt-count-box">
                     <span className="tt-count-label">Total Examinations</span>
-                    <div>
-                      <span className="tt-count-value">
-                        {filteredTimetable.length}
-                      </span>
-                      <span className="tt-count-unit">Papers</span>
-                    </div>
+                    <span className="tt-count-value">
+                      {filteredTimetable.length}
+                    </span>
+                    <span className="tt-count-unit">Papers</span>
                   </div>
                 </div>
 
@@ -2607,12 +2489,9 @@ export default function App() {
                         }`}
                       >
                         <div className="mc-top">
-                          <div className="mc-date-group">
+                          <div>
                             <span className="mc-date">{exam.date}</span>
                             <span className="mc-day">({exam.day})</span>
-                            {exam.isNextExam && (
-                              <span className="badge-next">Next</span>
-                            )}
                           </div>
                           <span className="mc-code">{exam.code}</span>
                         </div>
@@ -2625,34 +2504,25 @@ export default function App() {
                             <span>{exam.time}</span>
                           </span>
 
-                          <div className="mc-badges">
-                            {selectedYear === 'SY' ? (
-                              exam.specCode === 'COMMON' ? (
-                                <span className="badge badge-common">
-                                  Common Subject
-                                </span>
-                              ) : (
-                                <span
-                                  className={`badge ${
-                                    specMeta ? specMeta.badgeClass : 'badge-hr'
-                                  }`}
-                                >
-                                  {specMeta
-                                    ? specMeta.shortName
-                                    : exam.category}
-                                </span>
-                              )
-                            ) : (
+                          {selectedYear === 'SY' ? (
+                            exam.specCode === 'COMMON' ? (
                               <span className="badge badge-common">
                                 Common Subject
                               </span>
-                            )}
-                            {exam.isConcurrentSlot && (
-                              <span className="badge badge-same">
-                                Same Slot
+                            ) : (
+                              <span
+                                className={`badge ${
+                                  specMeta ? specMeta.badgeClass : 'badge-hr'
+                                }`}
+                              >
+                                {specMeta ? specMeta.shortName : exam.category}
                               </span>
-                            )}
-                          </div>
+                            )
+                          ) : (
+                            <span className="badge badge-common">
+                              Common Subject
+                            </span>
+                          )}
                         </div>
                       </div>
                     );
