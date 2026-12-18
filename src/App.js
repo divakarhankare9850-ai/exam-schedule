@@ -647,13 +647,7 @@ export default function App() {
   // Set page title, Inter font, and lazy-load jsPDF + AutoTable for PDF export
   useEffect(() => {
     document.title = 'MBA Examination Timetable – January 2027';
-      let viewport = document.querySelector('meta[name="viewport"]');
-      if (!viewport) {
-      viewport = document.createElement('meta');
-      viewport.name = 'viewport';
-      document.head.appendChild(viewport);
-      }
-    viewport.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0';
+
     if (!document.getElementById('inter-google-font')) {
       const link = document.createElement('link');
       link.id = 'inter-google-font';
